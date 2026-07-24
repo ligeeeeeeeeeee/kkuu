@@ -1,0 +1,35 @@
+{
+  "required_fields": [
+    "campaign_name",
+    "adset_name",
+    "ad_name",
+    "country",
+    "daily_budget",
+    "start_date",
+    "objective",
+    "creative_id"
+  ],
+  "header_aliases": {
+    "campaign_name": ["campaign_name", "campaign name", "campaign名称", "广告系列名称", "广告系列"],
+    "adset_name": ["adset_name", "ad set name", "adset名称", "ad set名称", "广告组名称", "广告组"],
+    "ad_name": ["ad_name", "ad name", "ad名称", "广告名称"],
+    "country": ["country", "country_code", "geo", "国家", "国家/地区", "国家代码"],
+    "daily_budget": ["daily_budget", "daily budget", "daily budget usd", "日预算", "日预算usd"],
+    "start_date": ["start_date", "start date", "schedule start", "开始日期", "排期开始"],
+    "objective": ["objective", "campaign objective", "投放目标", "目标"],
+    "creative_id": ["creative_id", "creative id", "素材id", "素材编号"]
+  },
+  "patterns": {
+    "campaign_name": "^(?P<product>[A-Z0-9]+)_(?P<country>[A-Z]{2})_(?P<event>[A-Z0-9]+)_(?P<date>\\d{8})_C\\d{2}$",
+    "adset_name": "^(?P<product>[A-Z0-9]+)_(?P<country>[A-Z]{2})_(?P<event>[A-Z0-9]+)_B(?P<budget>\\d+(?:\\.\\d+)?)D_(?P<date>\\d{8})_AS\\d{2}$",
+    "ad_name": "^(?P<product>[A-Z0-9]+)_(?P<country>[A-Z]{2})_(?P<event>[A-Z0-9]+)_(?P<date>\\d{8})_CR(?P<creative>[A-Z0-9-]+)_AD\\d{2}$"
+  },
+  "country_pattern": "^[A-Z]{2}$",
+  "allowed_objectives": ["APP_INSTALLS", "LEADS", "SALES", "TRAFFIC", "ENGAGEMENT", "AWARENESS"],
+  "budget": {
+    "minimum": 1,
+    "maximum": 100000
+  },
+  "duplicate_creative_severity": "warning"
+}
+

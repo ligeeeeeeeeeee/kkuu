@@ -1,0 +1,35 @@
+{
+  "required_fields": [
+    "campaign_name",
+    "adset_name",
+    "ad_name",
+    "country",
+    "daily_budget",
+    "start_date",
+    "objective",
+    "creative_id"
+  ],
+  "header_aliases": {
+    "campaign_name": ["campaign_name", "广告系列名称"],
+    "adset_name": ["adset_name", "广告组名称"],
+    "ad_name": ["ad_name", "广告名称"],
+    "country": ["country", "国家"],
+    "daily_budget": ["daily_budget", "日预算"],
+    "start_date": ["start_date", "开始日期"],
+    "objective": ["objective", "投放目标"],
+    "creative_id": ["creative_id", "素材ID"]
+  },
+  "patterns": {
+    "campaign_name": "^(?P<product>[A-Z0-9]+)-(?P<country>[A-Z]{2})-(?P<event>[A-Z0-9]+)-(?P<date>\\d{8})-C\\d{2}$",
+    "adset_name": "^(?P<product>[A-Z0-9]+)-(?P<country>[A-Z]{2})-(?P<event>[A-Z0-9]+)-B(?P<budget>\\d+(?:\\.\\d+)?)D-(?P<date>\\d{8})-AS\\d{2}$",
+    "ad_name": "^(?P<product>[A-Z0-9]+)-(?P<country>[A-Z]{2})-(?P<event>[A-Z0-9]+)-(?P<date>\\d{8})-CR(?P<creative>[A-Z0-9-]+)-AD\\d{2}$"
+  },
+  "country_pattern": "^[A-Z]{2}$",
+  "allowed_objectives": ["SALES", "LEADS"],
+  "budget": {
+    "minimum": 5,
+    "maximum": 5000
+  },
+  "duplicate_creative_severity": "warning"
+}
+
